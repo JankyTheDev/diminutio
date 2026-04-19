@@ -2,11 +2,24 @@
 
 Reduce token usage and make AI coding agents more efficient.
 
+**Current benchmark:** `85.9%` average estimated context reduction on this repo.
+
 `diminutio` is a clean-room CLI for routing agents to the smallest useful project context, keeping that context fresh, and cutting wasted prompt load.
 
 It is built for teams who want OpenClaw and other coding agents to use fewer tokens, trust fresher docs, and make faster decisions from smaller prompts.
 
 Current benchmark on this repo: `85.9%` average estimated context reduction with routed, summary-first loading versus a monolithic context load.
+
+## About
+
+`diminutio` is a local-first developer tool for AI coding workflows.
+
+It helps teams:
+
+- route an agent to the smallest relevant project context
+- keep agent-facing docs aligned with the real codebase
+- reduce wasted prompt load before an agent starts exploring a repo
+- give OpenClaw and similar agents a repeatable low-token workflow
 
 It is inspired by the general problem space of project-memory tools for AI agents, but this implementation is original and intentionally simple:
 
@@ -26,10 +39,18 @@ It is inspired by the general problem space of project-memory tools for AI agent
 
 ## Quick Start
 
-Install the CLI:
+Install from GitHub:
 
 ```bash
-npm install -g diminutio
+git clone https://github.com/JankyTheDev/diminutio.git
+cd diminutio
+npm link
+```
+
+Published package name:
+
+```bash
+npm install -g diminutio-cli
 ```
 
 Inside a repository:
@@ -96,16 +117,16 @@ That means an agent can often answer the task by loading:
 ## Commands
 
 ```bash
-npx diminutio setup
-npx diminutio init
-npx diminutio check
-npx diminutio check --json
-npx diminutio check --fail-under=90
-npx diminutio sync
-npx diminutio route --json "explain the architecture"
-npx diminutio benchmark --json
-npx diminutio route "explain the architecture"
-npx diminutio benchmark
+diminutio setup
+diminutio init
+diminutio check
+diminutio check --json
+diminutio check --fail-under=90
+diminutio sync
+diminutio route --json "explain the architecture"
+diminutio benchmark --json
+diminutio route "explain the architecture"
+diminutio benchmark
 ```
 
 ## What `setup` creates
@@ -153,7 +174,7 @@ Create `.diminutio.json` in the target repo:
 Run a local benchmark to estimate prompt-size savings from routed context:
 
 ```bash
-npx diminutio benchmark
+diminutio benchmark
 ```
 
 This writes:
@@ -161,7 +182,7 @@ This writes:
 - `docs/benchmark.json`
 - `docs/benchmark.md`
 
-These files are generated locally and can be regenerated at any time with `npx diminutio benchmark`.
+These files are generated locally and can be regenerated at any time with `diminutio benchmark`.
 
 The benchmark currently compares:
 
@@ -175,8 +196,8 @@ By default the benchmark uses `ceil(character_count / 4)`. If `js-tiktoken` is i
 Use the local router to suggest which `.diminutio` files an agent should load for a task:
 
 ```bash
-npx diminutio route "how does the CLI architecture work?"
-npx diminutio route --json "how does the CLI architecture work?"
+diminutio route "how does the CLI architecture work?"
+diminutio route --json "how does the CLI architecture work?"
 ```
 
 After routing, the intended low-token workflow is to read `AGENTS.md` plus only the returned files, not `ROUTER.md`.

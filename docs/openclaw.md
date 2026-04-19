@@ -18,7 +18,15 @@ In practice, that means less blind repo crawling, less stale context, and lower 
 ## Install the CLI
 
 ```bash
-npm install -g diminutio
+git clone https://github.com/JankyTheDev/diminutio.git
+cd diminutio
+npm link
+```
+
+Published package name:
+
+```bash
+npm install -g diminutio-cli
 ```
 
 ## Add the Skill to an OpenClaw Workspace
@@ -81,7 +89,9 @@ diminutio benchmark --json
 If you are a random new user, this is the shortest path to something useful:
 
 ```bash
-npm install -g diminutio
+git clone https://github.com/JankyTheDev/diminutio.git
+cd diminutio
+npm link
 cd your-repo
 diminutio setup
 diminutio route --json "how does this project work?"

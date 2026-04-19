@@ -1,15 +1,14 @@
 {
-  "name": "diminutio",
+  "name": "diminutio-cli",
   "version": "0.1.0",
   "description": "Project memory scaffolding, routing, and drift checks for AI coding agents.",
   "type": "module",
   "engines": {
     "node": ">=22.16.0"
   },
-  "bin": {
-    "diminutio": "./src/cli.js"
-  },
+  "bin": "bin/diminutio.js",
   "files": [
+    "bin",
     "src",
     "docs/openclaw.md",
     "skills",
