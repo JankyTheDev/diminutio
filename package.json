@@ -1,0 +1,40 @@
+{
+  "name": "diminutio",
+  "version": "0.1.0",
+  "description": "Project memory scaffolding, routing, and drift checks for AI coding agents.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "bin": {
+    "diminutio": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "docs/openclaw.md",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node test/run.js",
+    "benchmark": "node src/cli.js benchmark",
+    "prepublishOnly": "npm test",
+    "release:prepare": "node scripts/release-prepare.mjs"
+  },
+  "keywords": [
+    "cli",
+    "ai",
+    "agents",
+    "developer-tools",
+    "documentation",
+    "context",
+    "openclaw",
+    "agent-skills"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

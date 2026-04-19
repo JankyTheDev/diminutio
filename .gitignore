@@ -1,0 +1,4 @@
+node_modules/
+.diminutio-report.json
+docs/benchmark.json
+docs/benchmark.md
